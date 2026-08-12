@@ -1,0 +1,12 @@
+const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+const menu=$("#menuBtn"),nav=$("#navMenu"),theme=$("#themeBtn");
+menu.onclick=()=>nav.classList.toggle("open");
+$$("nav a").forEach(a=>a.onclick=()=>nav.classList.remove("open"));
+theme.onclick=()=>{document.body.classList.toggle("light");theme.textContent=document.body.classList.contains("light")?"☾":"☀"};
+const obs=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)e.target.classList.add("visible")}),{threshold:.1});
+$$(".reveal").forEach(x=>obs.observe(x));
+const modal=$("#modal"),title=$("#modalTitle"),text=$("#modalText");
+const data={"Nusa Coffee":"Konsep landing page coffee shop dengan menu digital, promo, lokasi, jam buka, galeri, dan order WhatsApp.","Raka Barber":"Konsep website barbershop dengan layanan, harga, galeri, jam operasional, dan booking.","Jogja Rent":"Konsep katalog rental kendaraan dengan pilihan unit, informasi harga, fasilitas, dan reservasi WhatsApp."};
+$$(".text-btn").forEach(b=>b.onclick=()=>{title.textContent=b.dataset.project;text.textContent=data[b.dataset.project];modal.classList.add("show")});
+$("#closeModal").onclick=()=>modal.classList.remove("show");
+modal.onclick=e=>{if(e.target===modal)modal.classList.remove("show")};
